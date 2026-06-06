@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressum | Folientechnik Sonntag</title>
+    <meta name="description" content="Impressum der Folientechnik Sonntag – Angaben gemäß § 5 TMG.">
+    <link rel="icon" type="image/png" href="images/common/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+
+        .no-scroll {
+            overflow: hidden !important;
+        }
+
+        .impressum-section {
+            position: relative;
+        }
+
+        .impressum-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .impressum-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            position: relative;
+            transition: border-color 0.4s ease;
+        }
+
+        .impressum-card:hover {
+            border-color: rgba(212, 175, 55, 0.25);
+        }
+
+        .impressum-card .corner-accent {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-color: rgba(212, 175, 55, 0.2);
+            transition: all 0.5s ease;
+        }
+
+        .impressum-card:hover .corner-accent {
+            border-color: rgba(212, 175, 55, 0.5);
+            width: 36px;
+            height: 36px;
+        }
+
+        .impressum-card .corner-accent.top-left {
+            top: 14px;
+            left: 14px;
+            border-top: 2px solid;
+            border-left: 2px solid;
+            border-color: inherit;
+        }
+
+        .impressum-card .corner-accent.bottom-right {
+            bottom: 14px;
+            right: 14px;
+            border-bottom: 2px solid;
+            border-right: 2px solid;
+            border-color: inherit;
+        }
+
+        .section-label {
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-body {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .section-body a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .section-body a:hover {
+            opacity: 0.75;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.06);
+            margin: 2.5rem 0;
+        }
+
+        /* Reveal animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-up.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-up:nth-child(1) {
+            transition-delay: 0s;
+        }
+
+        .reveal-up:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-up:nth-child(3) {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-up:nth-child(4) {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-up:nth-child(5) {
+            transition-delay: 0.4s;
+        }
+
+        .reveal-up:nth-child(6) {
+            transition-delay: 0.5s;
+        }
+    </style>
+</head>
+
+<body x-data="{
+    scrolled: false,
+    data: {},
+    mobileMenu: false,
+    async init() {
+        try {
+            const response = await fetch('data.json');
+            this.data = await response.json();
+        } catch (e) {
+            console.error('Daten konnten nicht geladen werden');
+        }
+    }
+}" @scroll.window="scrolled = (window.pageYOffset > 50)" :class="mobileMenu ? 'no-scroll' : ''" x-cloak
+    class="bg-black text-white">
+
+    <!-- Navigation -->
+    <nav :class="scrolled ? 'glass py-3' : 'py-5 lg:py-8'"
+        class="fixed top-0 left-0 w-full z-[100] transition-all duration-500 px-4 lg:px-20 flex justify-between items-center">
+
+        <a href="index.html" class="block z-[120]">
+            <img src="images/common/logo.png" alt="Folientechnik Sonntag" :class="scrolled ? 'h-8 lg:h-10' : 'h-10 lg:h-14'"
+                class="w-auto transition-all duration-500 object-contain">
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-[10px] xl:text-[11px] font-bold uppercase tracking-widest">
+            <a href="index.html#services" class="hover:text-[var(--accent)] transition text-white">Leistungen</a>
+            <a href="voll-teilfolierung.html" class="hover:text-[var(--accent)] transition text-white">Voll- & Teilfolierung</a>
+            <a href="kuechen-moebelfolierung.html" class="hover:text-[var(--accent)] transition text-white">Küchen- & Möbelfolierung</a>
+            <a href="scheibentoenung.html" class="hover:text-[var(--accent)] transition text-white">Scheibentönung</a>            
+            <a href="lackschutz.html" class="hover:text-[var(--accent)] transition text-white">Lackschutz</a>            
+            <a href="sonderfahrzeuge.html" class="hover:text-[var(--accent)] transition text-white">Sonderfahrzeuge</a>
+            <a href="schulungen.html" class="hover:text-[var(--accent)] transition text-white">Schulungen</a>
+            <a href="kontakt.html"
+                class="bg-white text-black px-6 py-2 rounded-full hover:bg-[var(--accent)] hover:text-white transition-colors uppercase">Kontakt</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button @click="mobileMenu = !mobileMenu" class="lg:hidden z-[120] text-white focus:outline-none p-2">
+            <template x-if="!mobileMenu">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+                </svg>
+            </template>
+            <template x-if="mobileMenu">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </template>
+        </button>
+
+        <!-- Mobile Overlay -->
+        <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            class="fixed inset-0 w-full h-screen flex flex-col items-center justify-center lg:hidden"
+            style="position: fixed !important; top: 0 !important; left: 0 !important; background-color: #000000 !important; z-index: 110 !important;">
+            <div class="flex flex-col items-center space-y-10 text-xl font-bold uppercase tracking-[0.2em] px-6">
+                <a href="index.html#services" @click="mobileMenu = false"
+                    class="text-white hover:text-[var(--accent)] transition text-center">Leistungen</a>
+                <a href="voll-teilfolierung.html" @click="mobileMenu = false"
+                    class="text-white hover:text-[var(--accent)] transition text-center">Voll- & Teilfolierung</a>
+                <a href="kuechen-moebelfolierung.html" @click="mobileMenu = false"
+                    class="text-white hover:text-[var(--accent)] transition text-center">Küchen- & Möbelfolierung</a>
+                <a href="scheibentoenung.html" @click="mobileMenu = false"
+                    class="text-white hover:text-[var(--accent)] transition text-center">Scheibentönung</a>
+                <a href="lackschutz.html" @click="mobileMenu = false"
+                    class="text-white hover:text-[var(--accent)] transition text-center">Lackschutz</a>
+                <a href="sonderfahrzeuge.html" @click="mobileMenu = false"
+                    class="text-white hover:text-[var(--accent)] transition text-center">Sonderfahrzeuge</a>
+                <a href="schulungen.html" @click="mobileMenu = false"
+                    class="text-white hover:text-[var(--accent)] transition text-center">Schulungen</a>
+                <a href="kontakt.html" @click="mobileMenu = false"
+                    style="border-color: var(--accent); color: var(--accent);"
+                    class="border-2 px-10 py-3 mt-4 rounded-full transition active:bg-[var(--accent)] active:text-black text-center">
+                    Kontakt
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-[url('images/common/home1_optimized.jpg')] bg-cover bg-center opacity-20 scale-110"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black"></div>
+        <div class="relative z-10 text-center px-4">
+            <span
+                class="inline-block px-3 py-1 glass rounded-full text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs font-bold tracking-widest mb-4 sm:mb-6 animate__animated animate__fadeInDown text-[var(--accent)]">RECHTLICHES</span>
+            <h1
+                class="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-black gradient-text animate__animated animate__zoomIn leading-tight uppercase">
+                Impressum</h1>
+        </div>
+    </section>
+
+    <!-- Impressum Content -->
+    <section class="py-16 md:py-20 lg:py-32 px-4 sm:px-6 lg:px-20">
+        <div class="max-w-4xl mx-auto space-y-4 sm:space-y-6" id="impressum-cards">
+
+            <!-- Angaben gemäß § 5 DDG -->
+            <div
+                class="glass p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 hover:border-[var(--accent)] transition-all duration-500 reveal-up">
+                <p class="section-label">§ 5 DDG</p>
+                <h2 class="section-title">Angaben gemäß § 5 DDG</h2>
+                <div class="section-body">
+                    <p class="font-semibold text-white text-base mb-1">Jens Sonntag</p>
+                    <p>Krommerterweg 59d<br>46414 Rhede<br>Deutschland</p>
+                </div>
+            </div>
+
+            <!-- Kontakt -->
+            <div
+                class="glass p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 hover:border-[var(--accent)] transition-all duration-500 reveal-up">
+                <p class="section-label">Erreichbarkeit</p>
+                <h2 class="section-title">Kontakt</h2>
+                <div class="section-body">
+                    <p>Telefon: <a href="tel:+4915782642633">0157 / 826 426 33</a></p>
+                    <p>E-Mail: <a href="mailto:folientechnik-sonntag@gmx.de">folientechnik-sonntag@gmx.de</a></p>
+                </div>
+            </div>
+
+            <!-- Umsatzsteuer-ID -->
+            <div
+                class="glass p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 hover:border-[var(--accent)] transition-all duration-500 reveal-up">
+                <p class="section-label">§ 27 a UStG</p>
+                <h2 class="section-title">Umsatzsteuer-ID</h2>
+                <div class="section-body">
+                    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>
+                    <strong>[DE XXX XXX XXX]</strong> <em>(Bitte noch ausfüllen, falls vorhanden. Ansonsten diesen Block entfernen, falls Kleinunternehmerregelung greift)</em></p>
+                </div>
+            </div>
+
+            <!-- Inhaltlich verantwortlich -->
+            <div
+                class="glass p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 hover:border-[var(--accent)] transition-all duration-500 reveal-up">
+                <p class="section-label">§ 18 Abs. 2 MStV</p>
+                <h2 class="section-title">Verantwortlich für den Inhalt</h2>
+                <div class="section-body">
+                    <p>Jens Sonntag<br>Krommerterweg 59d<br>46414 Rhede</p>
+                </div>
+            </div>
+
+            <!-- EU-Streitschlichtung -->
+            <div
+                class="glass p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 hover:border-[var(--accent)] transition-all duration-500 reveal-up">
+                <p class="section-label">EU-Verordnung Nr. 524/2013</p>
+                <h2 class="section-title">EU-Streitschlichtung</h2>
+                <div class="section-body">
+                    <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:<br>
+                        <a href="https://ec.europa.eu/consumers/odr/" target="_blank"
+                            rel="noopener noreferrer">https://ec.europa.eu/consumers/odr/</a>
+                    </p>
+                    <p class="mt-3">Unsere E-Mail-Adresse lautet: <a
+                            href="mailto:folientechnik-sonntag@gmx.de">folientechnik-sonntag@gmx.de</a></p>
+                </div>
+            </div>
+
+            <!-- Verbraucherstreitbeilegung -->
+            <div
+                class="glass p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 hover:border-[var(--accent)] transition-all duration-500 reveal-up">
+                <p class="section-label">Streitbeilegung</p>
+                <h2 class="section-title">Verbraucherstreitbeilegung</h2>
+                <div class="section-body">
+                    <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+                        Verbraucherschlichtungsstelle teilzunehmen.</p>
+                </div>
+            </div>
+
+            <!-- Haftung für Inhalte -->
+            <div
+                class="glass p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 hover:border-[var(--accent)] transition-all duration-500 reveal-up">
+                <p class="section-label">§ 7 Abs. 1 DDG</p>
+                <h2 class="section-title">Haftung für Inhalte</h2>
+                <div class="section-body space-y-3">
+                    <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den
+                        allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch
+                        nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach
+                        Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+                    <p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen
+                        Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt
+                        der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden
+                        Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+                </div>
+            </div>
+
+            <!-- Haftung für Links -->
+            <div
+                class="glass p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 hover:border-[var(--accent)] transition-all duration-500 reveal-up">
+                <p class="section-label">Externe Inhalte</p>
+                <h2 class="section-title">Haftung für Links</h2>
+                <div class="section-body space-y-3">
+                    <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss
+                        haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die
+                        Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten
+                        verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche
+                        Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht
+                        erkennbar.</p>
+                    <p>Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete
+                        Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen
+                        werden wir derartige Links umgehend entfernen.</p>
+                </div>
+            </div>
+
+            <!-- Urheberrecht -->
+            <div
+                class="glass p-4 sm:p-6 md:p-8 rounded-2xl border border-white/10 hover:border-[var(--accent)] transition-all duration-500 reveal-up">
+                <p class="section-label">Deutsches Urheberrecht</p>
+                <h2 class="section-title">Urheberrecht</h2>
+                <div class="section-body space-y-3">
+                    <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem
+                        deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der
+                        Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des
+                        jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten,
+                        nicht kommerziellen Gebrauch gestattet.</p>
+                    <p>Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte
+                        Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie
+                        trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden
+                        Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend
+                        entfernen.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 px-6 lg:px-20 border-t border-white/10">
+        <div
+            class="max-w-6xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4 text-[10px] text-gray-600 uppercase tracking-widest text-center">
+            <p x-text="'© 2026 ' + (data.company?.full || 'Folientechnik Sonntag')"></p>
+            <div class="flex space-x-6 text-white">
+                <a href="kontakt.html" class="hover:text-[var(--accent)] transition">Kontakt</a>
+                <a href="impressum.html" class="text-[var(--accent)] transition">Impressum</a>
+                <a href="datenschutz.html" class="hover:text-[var(--accent)] transition">Datenschutz</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.reveal-up').forEach(el => {
+                observer.observe(el);
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

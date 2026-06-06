@@ -1,0 +1,44 @@
+{
+  "company": {
+    "name": "SONNTAG.FOLIE",
+    "full": "Folientechnik Sonntag",
+    "address": "Krommerterweg 59d",
+    "city": "46414 Rhede",
+    "mobile": "0157 / 826 426 33",
+    "email": "folientechnik-sonntag@gmx.de",
+    "hours": {
+      "weekday": "Montag - Freitag: 9:00 - 17:00 Uhr",
+      "saturday": "Samstag: Nach Absprache"
+    }
+  },
+  "services": [
+    {
+      "title": "Voll- und Teilfolierung",
+      "short": "Car Wrapping",
+      "desc": "Komplette Farbänderung Ihres Fahrzeugs mit High-End Folien von 3M & Avery.",
+      "img": "images/voll-teilfolierung/WhatsApp Image 2026-06-03 at 08.21.01.jpeg",
+      "link": "voll-teilfolierung.html"
+    },
+    {
+      "title": "Scheibentönung",
+      "short": "Sonnenschutz",
+      "desc": "Zertifizierter UV- und Hitzeschutz für mehr Komfort und Privatsphäre.",
+      "img": "images/scheibentoenung/scheibentönung.jpg",
+      "link": "scheibentoenung.html"
+    },
+    {
+      "title": "Lackschutz",
+      "short": "PPF Protection",
+      "desc": "Transparente Schutzfolien gegen Steinschläge, Kratzer und Umwelteinflüsse.",
+      "img": "images/lackschutz/lackschutz.jpg",
+      "link": "lackschutz.html"
+    },
+    {
+      "title": "Sonderfahrzeuge",
+      "short": "Fleet Management",
+      "desc": "Professionelle Gestaltung von Fahrzeugflotten, Taxen, Einsatzfahrzeugen und Fuhrparks.",
+      "img": "images/sonderfahrzeuge/werbetechnik.jpg",
+      "link": "sonderfahrzeuge.html"
+    }
+  ]
+}
